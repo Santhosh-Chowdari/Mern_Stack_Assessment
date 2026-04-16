@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 260 40% 98%;
+    --foreground: 260 30% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 260 30% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 260 30% 10%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 260 20% 94%;
+    --secondary-foreground: 260 30% 15%;
+    --muted: 260 15% 92%;
+    --muted-foreground: 260 10% 40%;
+    --accent: 280 90% 96%;
+    --accent-foreground: 262 83% 35%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 260 20% 90%;
+    --input: 260 20% 90%;
+    --ring: 262 83% 58%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 260 25% 7%;
+    --foreground: 260 20% 96%;
+    --card: 260 25% 10%;
+    --card-foreground: 260 20% 96%;
+    --popover: 260 25% 10%;
+    --popover-foreground: 260 20% 96%;
+    --primary: 263 90% 72%;
+    --primary-foreground: 260 25% 10%;
+    --secondary: 260 20% 16%;
+    --secondary-foreground: 260 20% 96%;
+    --muted: 260 18% 18%;
+    --muted-foreground: 260 12% 65%;
+    --accent: 260 22% 18%;
+    --accent-foreground: 263 90% 80%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 260 18% 20%;
+    --input: 260 18% 20%;
+    --ring: 263 90% 72%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family:
+      'Inter',
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
+  }
+}
