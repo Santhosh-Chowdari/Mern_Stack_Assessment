@@ -1,38 +1,94 @@
-# User Management System (MERN)
+# 🚀 User Management System (MERN)
 
-Production-oriented **User Management System** with **JWT access + refresh tokens**, **RBAC** (Admin / Manager / User), **audit fields**, and a **React (Vite)** admin UI (Tailwind + Radix/ShadCN-style components, Redux Toolkit, Formik + Yup).
+Production-oriented **User Management System** built with the MERN stack, featuring **JWT authentication (access + refresh tokens)**, **Role-Based Access Control (RBAC)**, and a **modern admin dashboard UI**.
 
-## Repository layout
+---
 
-- `backend/` — Express + MongoDB + Mongoose API
-- `frontend/` — Vite + React + Redux Toolkit SPA
+## 🌐 Live Demo
 
-## Prerequisites
+* Frontend: https://mern-stack-assessment-1.onrender.com/
+* Backend API: https://mern-stack-assessment.onrender.com
 
-- Node.js 20+ recommended
-- MongoDB 6+ (local or Atlas)
+---
 
-## Backend setup
+## 🎥 Demo Video
+
+https://your-video-link
+
+---
+
+## 🔑 Demo Credentials
+
+* **Admin**: admin@example.com / Admin123!@#
+* **Manager**: manager@example.com / Manager123
+* **User**: user@example.com / User12345
+
+---
+
+## ✨ Features
+
+* 🔐 Secure JWT Authentication (Access + Refresh Tokens)
+* 👥 Role-Based Access Control (Admin, Manager, User)
+* 🧑‍💼 Full User Management (CRUD + Soft Delete)
+* 🔍 Search, Filter, and Pagination
+* 📊 Audit Tracking (createdBy, updatedBy)
+* 🎨 Modern Responsive UI (Dark Mode supported)
+* ⚡ Optimized API with validation & security
+
+---
+
+## 🗂️ Repository Structure
+
+* `backend/` — Express + MongoDB + Mongoose API
+* `frontend/` — React (Vite) + Redux Toolkit SPA
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+* React (Vite)
+* Redux Toolkit
+* Tailwind CSS
+* Radix UI / ShadCN Components
+* Formik + Yup
+
+### Backend
+
+* Node.js + Express
+* MongoDB + Mongoose
+* JWT Authentication
+* bcrypt
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/your-username/your-repo.git
+cd your-repo
+```
+
+---
+
+### 2. Backend Setup
 
 ```bash
 cd backend
 cp .env.example .env
-# Edit .env — set MONGO_URI, JWT_ACCESS_SECRET, JWT_REFRESH_SECRET (long random strings)
 npm install
 npm run seed:admin
 npm run dev
 ```
 
-API listens on `http://localhost:5000` by default.
+API runs on: `http://localhost:5000`
 
-### Auth transport
+---
 
-- **Access token**: returned in JSON from `POST /api/auth/login`, stored in **`localStorage`** on the client, sent as `Authorization: Bearer …`.
-- **Refresh token**: **httpOnly cookie** (`path=/api/auth`), rotated on `POST /api/auth/refresh`.
-
-For **split deployments** (UI on Vercel, API on Render), set `COOKIE_SAME_SITE=none` and `COOKIE_SECURE=true` in the API environment so the browser sends the refresh cookie on cross-site credentialed requests. Configure CORS `CLIENT_ORIGIN` to the exact Vercel URL.
-
-## Frontend setup
+### 3. Frontend Setup
 
 ```bash
 cd frontend
@@ -41,48 +97,129 @@ npm install
 npm run dev
 ```
 
-In development, `vite.config.ts` proxies `/api` to `http://localhost:5000`, so you can leave `VITE_API_URL` empty.
+---
 
-For production builds, set `VITE_API_URL` to your public API origin (no trailing slash).
+## 🔐 Environment Variables
 
-## Role model
+### Backend (.env)
 
-| Role    | Capabilities (high level) |
-|--------|----------------------------|
-| Admin  | Full user CRUD, soft-delete (inactive), assign roles, list/filter users |
-| Manager| List/filter users; update **non-Admin** users (no role changes) |
-| User   | Own profile via `/api/profile` only |
+```
+PORT=5000
+MONGO_URI=your_mongodb_uri
+JWT_ACCESS_SECRET=your_secret
+JWT_REFRESH_SECRET=your_secret
+COOKIE_SAME_SITE=none
+COOKIE_SECURE=true
+CLIENT_ORIGIN=http://localhost:5173
+```
 
-## Main API routes
+---
 
-- `POST /api/auth/login` — body: `{ email, password }` → `{ user, accessToken }` + refresh cookie  
-- `POST /api/auth/refresh` — refresh cookie → `{ accessToken }` (rotates refresh cookie)  
-- `GET /api/users` — query: `page`, `limit`, `search`, `role`, `status` (Admin, Manager)  
-- `POST /api/users` — create (Admin); optional `autoGeneratePassword`  
-- `GET /api/users/:id` — Admin/Manager any; User **only self**  
-- `PUT /api/users/:id` — RBAC (see server validation)  
-- `DELETE /api/users/:id` — soft delete (Admin)  
-- `GET /api/profile` / `PUT /api/profile` — authenticated user
+### Frontend (.env)
 
-## Deployment notes (Render + Vercel)
+```
+VITE_API_URL=http://localhost:5000/api
+```
 
-1. **MongoDB Atlas**: create cluster, whitelist Render outbound IPs (or `0.0.0.0/0` for simplicity), get connection string → `MONGO_URI` on Render.  
-2. **API (Render)**: Web service, root `backend`, build `npm install`, start `npm start`. Set all `.env.example` variables. Use `COOKIE_SAME_SITE=none` + `COOKIE_SECURE=true` if UI and API are on different sites. Set `CLIENT_ORIGIN` to the Vercel URL.  
-3. **UI (Vercel)**: root `frontend`, framework Vite, build `npm run build`, output `dist`. Set `VITE_API_URL` to the Render API URL.  
+---
 
-## Scripts
+## 🔐 Authentication Flow
 
-| Location | Command        | Purpose        |
-|-----------|----------------|----------------|
-| `backend` | `npm run dev`  | Nodemon API    |
-| `backend` | `npm start`    | Production API |
-| `backend` | `npm run seed:admin` | Seed default admin |
-| `frontend`| `npm run dev`  | Vite dev       |
-| `frontend`| `npm run build`| Production bundle |
+* **Access Token**:
 
-## Security checklist
+  * Returned in login response
+  * Stored in localStorage
+  * Sent via Authorization header
 
-- Passwords hashed with **bcrypt**; hashes never returned in JSON (`toJSON` transform).  
-- **express-validator** on inputs; Mongo queries use IDs / controlled filters.  
-- **helmet**, **rate limiting**, and centralized **error handler** (no stack traces in production).  
-- JWT secrets must be strong and unique per environment.
+* **Refresh Token**:
+
+  * Stored in httpOnly cookie
+  * Used in `/api/auth/refresh`
+  * Automatically rotates
+
+---
+
+## 👥 Role-Based Access Control
+
+| Role    | Permissions                                  |
+| ------- | -------------------------------------------- |
+| Admin   | Full user CRUD, role assignment, soft delete |
+| Manager | View & update non-admin users                |
+| User    | Manage own profile only                      |
+
+---
+
+## 🔗 API Endpoints
+
+### Auth
+
+* `POST /api/auth/login`
+* `POST /api/auth/refresh`
+
+### Users
+
+* `GET /api/users`
+* `POST /api/users`
+* `GET /api/users/:id`
+* `PUT /api/users/:id`
+* `DELETE /api/users/:id`
+
+### Profile
+
+* `GET /api/profile`
+* `PUT /api/profile`
+
+---
+
+## 🚀 Deployment
+
+### Backend (Render)
+
+* Root: `backend`
+* Build: `npm install`
+* Start: `npm start`
+* Add environment variables from `.env`
+
+---
+
+### Frontend (Vercel)
+
+* Root: `frontend`
+* Build: `npm run build`
+* Output: `dist`
+* Set:
+
+```
+VITE_API_URL=https://your-backend-url/api
+
+```
+
+## 🛡️ Security Features
+
+* Password hashing using bcrypt
+* Input validation with express-validator
+* Protected routes with JWT
+* Secure cookies for refresh tokens
+* Environment-based configuration
+* Centralized error handling
+* No sensitive data exposed in API
+
+---
+
+## 📜 Scripts
+
+| Location | Command            | Description           |
+| -------- | ------------------ | --------------------- |
+| backend  | npm run dev        | Run backend (nodemon) |
+| backend  | npm start          | Production server     |
+| backend  | npm run seed:admin | Seed default admin    |
+| frontend | npm run dev        | Run frontend          |
+| frontend | npm run build      | Build frontend        |
+
+---
+
+## 👨‍💻 Author
+
+Chowdari Santhosh Kumar
+
+---
